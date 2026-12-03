@@ -45,7 +45,7 @@ The 30 scored runs consumed approximately 611.6 AI credits, or $6.12 using the C
 - The experiment evaluates instruction and workflow prescriptiveness inside GitHub Copilot CLI, not a fully minimal Freehand runtime.
 - The same frontier model was used throughout; the paper's weaker-model reversal was not tested.
 - Transcript-derived scenario measures use explicit artefacts and tool-event heuristics.
-- Human qualitative ratings are still pending and are not included in this report.
+- Human qualitative ratings were intentionally omitted. The reported conclusions use reproducible machine-measured outcomes only.
 - Five repetitions expose variability but do not support broad population claims.
 
 The complete machine-measured run table is in [`real-results-20261203.csv`](real-results-20261203.csv). Raw transcripts and workspaces remain local and are excluded from Git.
