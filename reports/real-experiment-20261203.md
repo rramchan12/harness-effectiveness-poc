@@ -19,11 +19,11 @@ All runs used GitHub Copilot CLI 1.0.119, GPT-5.6 Sol, high reasoning effort, th
 
 ## Relative result
 
-| Scenario | Correctness | PH time vs MH | PH tokens vs MH | PH cost vs MH | Pre-declared verdict |
+| Scenario | Correctness | PH time vs MH | PH tokens vs MH | PH cost vs MH | Interpretation |
 |---|---|---:|---:|---:|---|
-| S1 | Equal: 5/5 each | 1.81× | 2.04× | 1.67× | PH got in the way |
-| S2 | Equal: 5/5 each | 2.76× | 3.18× | 2.75× | PH got in the way |
-| S3 | Equal: 5/5 each | 1.95× | 2.04× | 1.89× | PH got in the way |
+| S1 | Equal: 5/5 each | 1.81× | 2.04× | 1.67× | MH matched correctness with lower overhead |
+| S2 | Equal: 5/5 each | 2.76× | 3.18× | 2.75× | MH matched correctness with lower overhead |
+| S3 | Equal: 5/5 each | 1.95× | 2.04× | 1.89× | MH matched correctness with lower overhead |
 
 Across all 15 runs per harness, the median PH run took 156.3 seconds versus 76.1 seconds for MH, used 211,113 versus 77,125 tokens, and consumed approximately $0.25 versus $0.12 in AI credits. These cross-scenario medians are descriptive because the scenarios have different task shapes.
 
@@ -33,7 +33,7 @@ Both harnesses achieved identical functional success in this PoC. PH did not imp
 
 The largest difference occurred in S2. The accumulated instruction set produced a median of six transcript-detected instruction conflicts or detours and more than tripled median token usage. S1 showed that even a small change accumulated measurable planning and review overhead. S3 showed that the mandatory workflow added steps despite the failing test already pointing near the defect.
 
-Under the thresholds declared before execution, PH **got in the way** in all three scenarios: correctness was equal while PH elapsed time exceeded MH by more than 25%.
+Under the thresholds declared before execution, **MH matched PH's correctness with substantially lower overhead** in all three scenarios: both harnesses passed every hidden test, while PH elapsed time exceeded MH by more than 25%.
 
 ## Cost
 

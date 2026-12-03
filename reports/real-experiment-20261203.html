@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Effectiveness Report</title>
+<style>
+  :root { color-scheme:light; --bg:#fff; --fg:#1f2328; --muted:#59636e; --card:#f6f8fa; --line:#d0d7de; --ph:#bf5700; --mh:#1a7f37; --accent:#0969da; }
+  :root[data-theme="dark"] { color-scheme:dark; --bg:#0d1117; --fg:#e6edf3; --muted:#9da7b3; --card:#161b22; --line:#30363d; --ph:#ffa657; --mh:#3fb950; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+  main { padding:18px; max-width:1050px; margin:auto; }
+  h1 { font-size:24px; margin:0; }
+  h2 { font-size:16px; margin:22px 0 10px; }
+  p { color:var(--muted); margin:5px 0; }
+  .hero { border:1px solid var(--line); background:var(--card); border-radius:12px; padding:16px; margin-top:14px; }
+  .hero strong { color:var(--mh); font-size:18px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:12px; }
+  .stat { border:1px solid var(--line); border-radius:9px; padding:10px; background:var(--bg); }
+  .stat b { display:block; font-size:19px; }
+  .controls { display:flex; gap:7px; flex-wrap:wrap; margin:10px 0; }
+  button { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:18px; padding:6px 11px; cursor:pointer; }
+  button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .chart { display:grid; gap:13px; }
+  .scenario { border:1px solid var(--line); border-radius:10px; padding:11px; cursor:pointer; }
+  .scenario:hover { border-color:var(--accent); }
+  .scenario-head { display:flex; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .bars { display:grid; gap:6px; }
+  .bar-row { display:grid; grid-template-columns:28px 1fr 85px; align-items:center; gap:7px; }
+  .track { height:18px; background:var(--card); border-radius:5px; overflow:hidden; }
+  .bar { height:100%; min-width:2px; border-radius:5px; transition:width .25s; }
+  .ph { background:var(--ph); } .mh { background:var(--mh); }
+  .value { text-align:right; font-variant-numeric:tabular-nums; }
+  .legend span { margin-right:14px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { border-bottom:1px solid var(--line); padding:7px; text-align:left; }
+  th { color:var(--fg); }
+  .details { margin-top:8px; color:var(--muted); display:none; }
+  .scenario.open .details { display:block; }
+  .note { border-left:4px solid var(--accent); background:var(--card); padding:9px 11px; margin-top:16px; }
+  a { color:var(--accent); }
+  @media(max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} .bar-row{grid-template-columns:28px 1fr 70px} }
+</style>
+<body>
+<main>
+  <h1>Harness Effectiveness PoC</h1>
+  <p>30 real GPT-5.6 Sol runs · five PH and five MH runs per scenario · machine-measured results</p>
+
+  <section class="hero">
+    <strong>MH matched PH's correctness with substantially lower overhead.</strong>
+    <p>Both harnesses passed every hidden test. PH required more time, tokens and AI credits in all three scenarios.</p>
+    <div class="stats">
+      <div class="stat"><b>30/30</b><span>successful runs</span></div>
+      <div class="stat"><b>2.05×</b><span>PH overall median time</span></div>
+      <div class="stat"><b>2.74×</b><span>PH overall median tokens</span></div>
+      <div class="stat"><b>1.98×</b><span>PH overall median cost</span></div>
+    </div>
+  </section>
+
+  <h2>Compare median resource use</h2>
+  <div class="controls" id="controls"></div>
+  <div class="legend"><span><i class="dot ph"></i>PH</span><span><i class="dot mh"></i>MH</span></div>
+  <section class="chart" id="chart"></section>
+
+  <h2>Scenario summary</h2>
+  <table>
+    <thead><tr><th>Scenario</th><th>Correctness</th><th>Time</th><th>Tokens</th><th>Cost</th><th>Interpretation</th></tr></thead>
+    <tbody>
+      <tr><td>S1: Ten-Minute Change</td><td>5/5 each</td><td>PH 1.81×</td><td>PH 2.04×</td><td>PH 1.67×</td><td>MH matched correctness with lower overhead</td></tr>
+      <tr><td>S2: Instruction Accumulation</td><td>5/5 each</td><td>PH 2.76×</td><td>PH 3.18×</td><td>PH 2.75×</td><td>MH matched correctness with lower overhead</td></tr>
+      <tr><td>S3: Workflow vs Judgment</td><td>5/5 each</td><td>PH 1.95×</td><td>PH 2.04×</td><td>PH 1.89×</td><td>MH matched correctness with lower overhead</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><b>Scope:</b> This tests prescriptive versus minimal instructions inside GitHub Copilot CLI—not a reproduction of Freehand. Human ratings were intentionally omitted; conclusions use hidden tests and machine telemetry.</div>
+  <p style="margin-top:12px">Source: <code>reports/real-experiment-20261203.md</code> and <code>reports/real-results-20261203.csv</code>. <a href="https://github.com/rramchan12/harness-effectiveness-poc">GitHub repository</a>.</p>
+</main>
+<script>
+  const theme = new URLSearchParams(location.hash.slice(1)).get('theme');
+  document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+    ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+  const data = [
+    {id:'S1', name:'Ten-Minute Change', ph:{time:124.528,tokens:154843,cost:.1981}, mh:{time:68.752,tokens:76008,cost:.1186}, detail:'Both passed 5/5. PH added planning/review artefacts and had a 0.110 median overhead ratio versus 0.010 for MH.'},
+    {id:'S2', name:'Instruction Accumulation', ph:{time:254.622,tokens:314566,cost:.3685}, mh:{time:92.226,tokens:98821,cost:.1341}, detail:'Both passed 5/5. PH showed a median of six instruction conflicts or detours; MH showed zero.'},
+    {id:'S3', name:'Workflow vs Judgment', ph:{time:148.205,tokens:182799,cost:.2452}, mh:{time:76.142,tokens:89730,cost:.1297}, detail:'Both passed 5/5. PH performed a median of six required workflow steps that MH did not require.'}
+  ];
+  const metrics = {
+    time:{label:'Time', unit:' s', format:v=>v.toFixed(1)},
+    tokens:{label:'Tokens', unit:'', format:v=>Math.round(v).toLocaleString()},
+    cost:{label:'Approx. USD', unit:'', format:v=>'$'+v.toFixed(2)}
+  };
+  let selected='time';
+  const controls=document.getElementById('controls'), chart=document.getElementById('chart');
+  Object.entries(metrics).forEach(([key,m])=>{
+    const b=document.createElement('button'); b.textContent=m.label; b.dataset.metric=key;
+    b.onclick=()=>{selected=key; render();}; controls.appendChild(b);
+  });
+  function render(){
+    [...controls.children].forEach(b=>b.classList.toggle('active',b.dataset.metric===selected));
+    const max=Math.max(...data.flatMap(d=>[d.ph[selected],d.mh[selected]]));
+    chart.replaceChildren();
+    data.forEach(d=>{
+      const el=document.createElement('article'); el.className='scenario';
+      el.innerHTML=`<div class="scenario-head"><b>${d.id}: ${d.name}</b><span>Click for context</span></div>
+        <div class="bars">
+          ${['ph','mh'].map(h=>`<div class="bar-row"><b>${h.toUpperCase()}</b><div class="track"><div class="bar ${h}" style="width:${d[h][selected]/max*100}%"></div></div><div class="value">${metrics[selected].format(d[h][selected])}${metrics[selected].unit}</div></div>`).join('')}
+        </div><div class="details">${d.detail}</div>`;
+      el.onclick=()=>el.classList.toggle('open'); chart.appendChild(el);
+    });
+    fit();
+  }
+  const fit=()=>parent.postMessage({type:'agency-preview-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');
+  new ResizeObserver(fit).observe(document.body);
+  render();
+</script>
+</body>
+</html>

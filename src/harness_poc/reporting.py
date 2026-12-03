@@ -146,15 +146,15 @@ def _verdict(ph: JsonObject, mh: JsonObject) -> str:
     ph_rate = int(ph["successful_runs"]) / int(ph["runs"])
     mh_rate = int(mh["successful_runs"]) / int(mh["runs"])
     if ph_rate >= mh_rate + 0.2:
-        return "PH helped"
+        return "PH achieved higher success"
     if mh_rate >= ph_rate + 0.2:
-        return "MH helped"
+        return "MH achieved higher success"
     ph_time = float(ph["median_time"])
     mh_time = float(mh["median_time"])
     if ph_time >= mh_time * 1.25:
-        return "PH got in the way"
+        return "MH matched success with lower overhead"
     if mh_time >= ph_time * 1.25:
-        return "MH got in the way"
+        return "PH matched success with lower overhead"
     return "Mixed / inconclusive"
 
 

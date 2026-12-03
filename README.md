@@ -181,7 +181,7 @@ Additional rows are added for every repeated run under both harness conditions.
 
 This table summarises the repeated runs. A **successful run** passes all required hidden acceptance tests. Success is reported as successful runs divided by total runs; time and cost use the median for each condition.
 
-| Scenario | PH successful runs | MH successful runs | PH median time | MH median time | PH median cost | MH median cost | Main finding | Verdict |
+| Scenario | PH successful runs | MH successful runs | PH median time | MH median time | PH median cost | MH median cost | Main finding | Interpretation |
 |---|---|---|---|---|---|---|---|---|
 | S1: Ten-Minute Change |  |  |  |  |  |  |  |  |
 | S2: Instruction Accumulation |  |  |  |  |  |  |  |  |
@@ -234,6 +234,7 @@ harness-poc report --config harness-poc/config/experiment.copilot.yaml
 The completed 30-run GPT-5.6 Sol experiment is documented in:
 
 - [Aggregate analysis](reports/real-experiment-20261203.md)
+- [Interactive HTML report](reports/real-experiment-20261203.html)
 - [Per-run machine measurements](reports/real-results-20261203.csv)
 
 The published result uses machine-measured outcomes only. The optional qualitative rating workflow remains available for a future independent review.
