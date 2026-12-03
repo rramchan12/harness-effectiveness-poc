@@ -32,10 +32,12 @@ flowchart LR
 
 [DeployCheck](harness-poc/fixtures/deploycheck/) is the small Python command-line application used as the object under test. It reads deployment configuration, applies defaults and overrides, and validates service definitions.
 
-The repository will contain independent starting fixtures for S1, S2, and S3, along with visible tests for agent feedback and separate hidden tests for scoring. DeployCheck has not been implemented yet; its planned location is:
+The healthy reference implementation is stored under `base/`. Independent scenario overlays introduce only the S1, S2, or S3 defect, while hidden acceptance tests remain outside the agent workspace.
 
 ```text
-harness-poc/fixtures/deploycheck/
+harness-poc/fixtures/deploycheck/base/
+harness-poc/fixtures/deploycheck/scenarios/
+harness-poc/hidden_tests/
 ```
 
 ## 3. Scenarios
@@ -212,5 +214,12 @@ After reviewing the pilot evidence, execute the configured repeated experiment:
 harness-poc run --config harness-poc/config/experiment.copilot.yaml
 ```
 
-Raw evidence and generated reports are written under `results/` and are intentionally excluded from Git. Real-agent runs consume Copilot requests and AI credits.
+Raw evidence and generated reports are written under `results/` and are intentionally excluded from Git. Curated result tables are committed under [`reports/`](reports/). Real-agent runs consume Copilot requests and AI credits.
+
+## 6. Current Results
+
+The completed 30-run GPT-5.6 Sol experiment is documented in:
+
+- [Aggregate analysis](reports/real-experiment-20261203.md)
+- [Per-run machine measurements](reports/real-results-20261203.csv)
 
