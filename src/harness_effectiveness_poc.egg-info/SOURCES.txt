@@ -1,9 +1,0 @@
-README.md
-pyproject.toml
-src/harness_effectiveness_poc.egg-info/PKG-INFO
-src/harness_effectiveness_poc.egg-info/SOURCES.txt
-src/harness_effectiveness_poc.egg-info/dependency_links.txt
-src/harness_effectiveness_poc.egg-info/entry_points.txt
-src/harness_effectiveness_poc.egg-info/requires.txt
-src/harness_effectiveness_poc.egg-info/top_level.txt
-src/harness_poc/__init__.py

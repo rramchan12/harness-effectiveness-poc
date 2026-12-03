@@ -1,0 +1,14 @@
+experiment:
+  name: harness-effectiveness-poc
+  repeats: 5
+  seed: 20261203
+  timeout_seconds: 900
+  scenarios_file: harness-poc/config/scenarios.yaml
+  results_dir: results
+
+agent:
+  kind: mock
+  command:
+    - python
+    - -m
+    - harness_poc.mock_agent

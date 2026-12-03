@@ -3,8 +3,10 @@ planner/
 __pycache__/
 .pytest_cache/
 *.py[cod]
+*.egg-info/
 
 results/raw/
+results/work/
 results/*.csv
 results/*.md
 

@@ -1,2 +1,0 @@
-[console_scripts]
-harness-poc = harness_poc.cli:main

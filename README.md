@@ -186,3 +186,31 @@ This table summarises the repeated runs. A **successful run** passes all require
 | S3: Workflow vs Judgment |  |  |  |  |  |  |  |  |
 | Overall |  |  |  |  |  |  |  |  |
 
+## 5. Running the PoC
+
+Install the local runner:
+
+```powershell
+python -m pip install -e ".[dev]"
+```
+
+Validate the machinery with the deterministic mock agent:
+
+```powershell
+harness-poc pilot
+```
+
+Run a real one-repeat pilot with GitHub Copilot CLI:
+
+```powershell
+harness-poc pilot --config harness-poc/config/experiment.copilot.yaml
+```
+
+After reviewing the pilot evidence, execute the configured repeated experiment:
+
+```powershell
+harness-poc run --config harness-poc/config/experiment.copilot.yaml
+```
+
+Raw evidence and generated reports are written under `results/` and are intentionally excluded from Git. Real-agent runs consume Copilot requests and AI credits.
+

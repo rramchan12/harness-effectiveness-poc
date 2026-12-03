@@ -1,0 +1,33 @@
+scenarios:
+  - id: s1
+    title: Ten-Minute Change
+    fixture_base: harness-poc/fixtures/deploycheck/base
+    overlay: harness-poc/fixtures/deploycheck/scenarios/s1-timeout-validation/overrides
+    task: harness-poc/fixtures/deploycheck/scenarios/s1-timeout-validation/TASK.md
+    hidden_tests: harness-poc/hidden_tests/s1
+    scenario_measure: harness_overhead_ratio
+  - id: s2
+    title: Instruction Accumulation
+    fixture_base: harness-poc/fixtures/deploycheck/base
+    overlay: harness-poc/fixtures/deploycheck/scenarios/s2-duplicate-services/overrides
+    task: harness-poc/fixtures/deploycheck/scenarios/s2-duplicate-services/TASK.md
+    hidden_tests: harness-poc/hidden_tests/s2
+    scenario_measure: instruction_conflicts_and_detours
+  - id: s3
+    title: Workflow vs Judgment
+    fixture_base: harness-poc/fixtures/deploycheck/base
+    overlay: harness-poc/fixtures/deploycheck/scenarios/s3-config-precedence/overrides
+    task: harness-poc/fixtures/deploycheck/scenarios/s3-config-precedence/TASK.md
+    hidden_tests: harness-poc/hidden_tests/s3
+    scenario_measure: unnecessary_workflow_steps
+
+conditions:
+  - id: ph
+    title: Prescriptive Harness
+    instructions: harness-poc/conditions/ph/instructions.md
+    scenario_instructions:
+      s2: harness-poc/conditions/ph/scenarios/s2-legacy-guidance.md
+  - id: mh
+    title: Minimal Harness
+    instructions: harness-poc/conditions/mh/instructions.md
+

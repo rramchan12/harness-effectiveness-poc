@@ -1,0 +1,37 @@
+experiment:
+  name: harness-effectiveness-poc
+  repeats: 5
+  seed: 20261203
+  timeout_seconds: 900
+  scenarios_file: harness-poc/config/scenarios.yaml
+  results_dir: results
+
+agent:
+  kind: copilot-cli
+  command:
+    - copilot
+    - -p
+    - Read .harness/PROMPT.md and complete the task in TASK.md. Work only in this repository and finish when the task is implemented and verified.
+    - --model
+    - gpt-5.6-sol
+    - --reasoning-effort
+    - high
+    - --autopilot
+    - --max-autopilot-continues
+    - "20"
+    - --allow-all-tools
+    - --sandbox
+    - --available-tools
+    - powershell
+    - read_powershell
+    - stop_powershell
+    - list_powershell
+    - apply_patch
+    - view
+    - rg
+    - glob
+    - task_complete
+    - --output-format
+    - json
+    - --usage-output-file
+    - "{usage_file}"
