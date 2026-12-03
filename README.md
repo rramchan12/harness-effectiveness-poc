@@ -234,7 +234,7 @@ harness-poc report --config harness-poc/config/experiment.copilot.yaml
 The completed 30-run GPT-5.6 Sol experiment is documented in:
 
 - [Aggregate analysis](reports/real-experiment-20261203.md)
-- [Interactive HTML report](reports/real-experiment-20261203.html)
+- [Interactive HTML report](https://rramchan12.github.io/harness-effectiveness-poc/)
 - [Per-run machine measurements](reports/real-results-20261203.csv)
 
 The published result uses machine-measured outcomes only. The optional qualitative rating workflow remains available for a future independent review.
