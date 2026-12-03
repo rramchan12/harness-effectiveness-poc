@@ -1,0 +1,10 @@
+planner/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+results/raw/
+results/*.csv
+results/*.md
+
