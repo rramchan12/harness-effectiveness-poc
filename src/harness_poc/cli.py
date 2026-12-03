@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .config import load_experiment_config
 from .matrix import build_matrix
+from .ratings import generate_rating_packet, import_ratings
 from .reporting import generate_reports
 from .runner import execute_experiment
 
@@ -35,6 +36,19 @@ def _parser() -> argparse.ArgumentParser:
 
     report = subparsers.add_parser("report", help="Generate CSV and Markdown results")
     report.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+
+    rating_packet = subparsers.add_parser(
+        "rating-packet",
+        help="Create a partially blinded qualitative review packet",
+    )
+    rating_packet.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+
+    import_rating = subparsers.add_parser(
+        "import-ratings",
+        help="Map the completed blinded rating form back to run IDs",
+    )
+    import_rating.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    import_rating.add_argument("--rater", required=True)
 
     return parser
 
@@ -77,6 +91,14 @@ def main() -> None:
         return
 
     config = load_experiment_config(args.config)
+    if args.command == "rating-packet":
+        count = generate_rating_packet(config.results_dir, seed=config.seed)
+        print(f"created rating packet for {count} runs")
+        return
+    if args.command == "import-ratings":
+        count = import_ratings(config.results_dir, args.rater)
+        print(f"imported {count} ratings")
+        return
     records = generate_reports(config.results_dir)
     print(f"reported {len(records)} runs")
 

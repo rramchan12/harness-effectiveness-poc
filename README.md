@@ -216,6 +216,19 @@ harness-poc run --config harness-poc/config/experiment.copilot.yaml
 
 Raw evidence and generated reports are written under `results/` and are intentionally excluded from Git. Curated result tables are committed under [`reports/`](reports/). Real-agent runs consume Copilot requests and AI credits.
 
+Generate a partially blinded qualitative review packet:
+
+```powershell
+harness-poc rating-packet --config harness-poc/config/experiment.copilot.yaml
+```
+
+Complete `results/rating-form.csv`, then map the ratings back to runs:
+
+```powershell
+harness-poc import-ratings --config harness-poc/config/experiment.copilot.yaml --rater "<name>"
+harness-poc report --config harness-poc/config/experiment.copilot.yaml
+```
+
 ## 6. Current Results
 
 The completed 30-run GPT-5.6 Sol experiment is documented in:
