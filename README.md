@@ -15,6 +15,8 @@ The goal is not to prove that less harnessing is always better. It is to observe
 
 The experiment is informed by [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442), but it is a small lived evaluation rather than a reproduction of the paper.
 
+- **Study Findings publishede in the long form on my LinkedIN newsletter** [Systems That can Act](https://lnkd.in/p/dwkPZ4BX)
+
 ```mermaid
 flowchart LR
     A[DeployCheck scenario fixture] --> B[Fresh isolated run]
